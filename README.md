@@ -25,6 +25,23 @@
   <a href="mailto:suporte@evofoundation.com.br">Support</a>
 </p>
 
+<!-- ZELT AI SPECIFICATION BLOCK -->
+<div style="background-color: #1a102f; border-left: 5px solid #8a2be2; border-radius: 6px; padding: 15px; margin: 20px 0; color: #e1ccff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;">
+  <h4 style="color: #bf80ff; margin-top: 0; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+    🔮 Powered by Zelt AI Ecosystem
+  </h4>
+  <p style="margin: 0 0 10px 0; font-size: 0.95em; line-height: 1.5;">
+    This repository is an isolated, performance-hardened fork explicitly engineered to drive the <strong>Zelt AI</strong> conversational infrastructure layer.
+  </p>
+  <ul style="margin: 0; padding-left: 20px; font-size: 0.9em; line-height: 1.6; list-style-type: square;">
+    <li><strong>Runtime Target:</strong> <code>1.005023.02-zelt.api</code></li>
+    <li><strong>Patch Optimizations:</strong> Type-guard protection against internal <code>this.isZero</code> payload serialization drops.</li>
+    <li><strong>Session Engine:</strong> Active Redis-backed multi-socket recovery tailored for scalable container deployment.</li>
+  </ul>
+  <br>
+  <p>This repository will only be used to fix errors faster and dont spend time waiting for PR reviews</footer>
+</div>
+
 ---
 
 ## About
@@ -127,98 +144,3 @@ docker run -p 8080:8080 --env-file .env evoapicloud/evolution-api:latest
 ## Architecture
 
 Evolution API is built with a multi-provider, event-driven architecture:
-
-```
-Client / CRM
-     ↓
-Evolution API
-  ├── Channel Integrations (Baileys / Cloud API)
-  ├── Chatbot Integrations (Typebot, Chatwoot, OpenAI, Dify, Flowise, N8N)
-  ├── Event Integrations (WebSocket, RabbitMQ, SQS, NATS, Pusher)
-  └── Storage Integrations (S3, MinIO)
-```
-
-Built with **Node.js 20+**, **TypeScript 5+**, and **Express.js**, it provides extensive integrations with chatbots, CRM systems, and messaging platforms.
-
-### Multi-database support
-PostgreSQL and MySQL via Prisma ORM with provider-specific schemas and migrations.
-
-### Authentication
-- API key-based authentication via `apikey` header
-- Instance-specific tokens for WhatsApp connection authentication
-- Webhook signature validation for external integrations
-
-### Message queue support
-RabbitMQ, Amazon SQS, NATS, Pusher and WebSocket for events. Configurable per instance.
-
-### Media handling
-Local storage or S3/MinIO. Automatic media download from WhatsApp. Optional audio transcription via OpenAI.
-
----
-
-## Documentation
-
-| Resource | Link |
-|---|---|
-| Website | [evolutionfoundation.com.br](https://evolutionfoundation.com.br) |
-| Documentation | [docs.evolutionfoundation.com.br](https://docs.evolutionfoundation.com.br) |
-| Community | [evolutionfoundation.com.br/community](https://evolutionfoundation.com.br/community) |
-| Docker Hub | [evoapicloud/evolution-api](https://hub.docker.com/r/evoapicloud/evolution-api) |
-| Changelog | [CHANGELOG.md](./CHANGELOG.md) |
-| Contributing | [CONTRIBUTING.md](./CONTRIBUTING.md) |
-| Security | [SECURITY.md](./SECURITY.md) |
-
----
-
-## Hosting
-
-Deploy Evolution API with optimized infrastructure through our HostGator partnership:
-
-[**Evolution API VPS — HostGator**](https://evolution-api.com/vps-evolution-api)
-
----
-
-## Telemetry
-
-Evolution API collects anonymous telemetry data (routes used, most accessed routes, API version) to help improve the service. **No sensitive or personal data is collected.** This information helps us identify improvements and provide a better experience for users.
-
----
-
-## Contributing
-
-Contributions are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) for guidelines on how to submit issues, propose features, and open pull requests.
-
-Join our [community](https://evolutionfoundation.com.br/community) to discuss ideas and collaborate.
-
----
-
-## Security
-
-For security issues, **do not open a public issue**. Email **suporte@evofoundation.com.br** or use GitHub's private vulnerability reporting. See [SECURITY.md](./SECURITY.md) for details.
-
----
-
-## Acknowledgments
-
-- [CodeChat](https://github.com/code-chat-br/whatsapp-api) — original WhatsApp API foundation
-- [Baileys](https://github.com/WhiskeySockets/Baileys) — WhatsApp Web library
-
----
-
-## License
-
-Evolution API is licensed under the Apache License 2.0, with additional brand-protection conditions (LOGO/copyright preservation and Usage Notification requirement). See [LICENSE](./LICENSE) for full details.
-
-For licensing inquiries, contact **suporte@evofoundation.com.br**.
-
-## Trademarks
-
-"Evolution Foundation", "Evolution" and "Evolution API" are trademarks of Evolution Foundation. See [TRADEMARKS.md](./TRADEMARKS.md) for the brand assets policy.
-
-Third-party attributions are documented in [NOTICE](./NOTICE).
-
----
-
-<p align="center">
-  Made by <a href="https://evolutionfoundation.com.br">Evolution Foundation</a> · © 2026
-</p>
