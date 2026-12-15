@@ -581,9 +581,12 @@ export class BaileysStartupService extends ChannelStartupService {
     let browserOptions = {};
 
     if (number || this.phoneNumber) {
-      this.phoneNumber = number;
+      if (number) {
+        // Strip everything except digits so requestPairingCode always receives a plain number string
+        this.phoneNumber = number.replace(/\D/g, '');
+      }
 
-      this.logger.info(`Phone number: ${number}`);
+      this.logger.info(`Phone number: ${this.phoneNumber}`);
     } else {
       const browser: WABrowserDescription = [session.CLIENT, session.NAME, release()];
       browserOptions = { browser };
